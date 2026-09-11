@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Couleurs Officielles BAOL UP GRAPHIC extraites du logo */
+    --brand-teal-dark: #155678;        /* Bleu pétrole / Canard signature */
+    --brand-teal-deep: #0e3b53;        /* Variante profonde pour surfaces sombres */
+    --brand-teal-light: #1f77a3;       /* Variante claire */
+    --brand-green: #07d88d;            /* Vert menthe fluo / émeraude "Up" */
+    --brand-green-hover: #05be7b;      /* Vert hover */
+    --brand-white: #f2f2f2;            /* Blanc cassé pur du logo */
+
+    /* Thème éditorial clair & sombre */
+    --bg-primary: #f8fafb;
+    --bg-secondary: #f0f4f7;
+    --bg-card: #ffffff;
+    --bg-dark: #0a1b24;               /* Noir bleuté profond ultra-élégant */
+    --bg-dark-surface: #112c3b;       /* Surface sombre teintée Baol Up */
+    
+    --text-primary: #0e2b3b;
+    --text-muted: #537180;
+    --text-light: #f2f2f2;
+    --text-light-muted: #9bb5c2;
+
+    --border-subtle: rgba(21, 86, 120, 0.12);
+    --border-dark-subtle: rgba(255, 255, 255, 0.1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), sans-serif;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  ::selection {
+    background-color: #07d88d;
+    color: #0a1b24;
+  }
+}
+
+/* Typographie XXL Hero */
+.hero-title-editorial {
+  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Effets et textures */
+.bg-grain {
+  background-image: radial-gradient(rgba(21, 86, 120, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Marquee scroll infini */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Barre de défilement personnalisée aux couleurs de la marque */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f4f7;
+}
+::-webkit-scrollbar-thumb {
+  background: #155678;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #07d88d;
+}
